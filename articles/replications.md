@@ -133,7 +133,7 @@ side_by_side <- function(
   wide
 }
 
-# One look for all figures: vertical lines only at the labelled horizons,
+# One look for all figures: vertical lines only at the labeled horizons,
 # and across the panels the zero line (or the nominal level) as the only
 # reference
 theme_replication <- function(...) {
@@ -718,7 +718,7 @@ The authors’ code (github.com/jm4474/Confidence_Bands, BSD-3) runs
 unchanged in GNU Octave on the VAR of Gertler and Karadi
 ([2015](#ref-gertler2015)) and returns the response of industrial
 production at horizons 0 to 36 with its covariance matrix. The figure
-draws their four bands, in their colours, with the sup-t critical value
+draws their four bands, in their colors, with the sup-t critical value
 of lpirfs.
 
 Code
@@ -727,7 +727,7 @@ Code
 
 gk <- fixture("supt_gertler_karadi.rds")
 se <- sqrt(diag(gk$iv$sigma))
-# The bands and colours of Figure 2 of the paper, in its legend order
+# The bands and colors of Figure 2 of the paper, in its legend order
 crit <- c(
   Pointwise = gk$iv$critical[["Pwise"]],
   `Sup-t (lpirfs)` = gk$iv$lpirfs_supt,
@@ -810,7 +810,7 @@ compare(
 | external instrument | 1.608    | 1.603  | −4.8 × 10⁻³ |
 | recursive           | 1.820    | 1.823  | 2.4 × 10⁻³  |
 
-Because neighbouring horizons are strongly correlated, the sup-t value
+Because neighboring horizons are strongly correlated, the sup-t value
 lies well below Bonferroni’s (2.63) and not far above the pointwise one
 (0.99).
 
@@ -889,17 +889,17 @@ rbind(
 | h                       | original | lpirfs   | difference   |
 |-------------------------|----------|----------|--------------|
 | estimate                |          |          |              |
-| 0                       | −0.06647 | −0.06647 | −1.4 × 10⁻¹⁷ |
-| 12                      | −0.2252  | −0.2252  | −1.4 × 10⁻¹⁵ |
-| 24                      | −1.502   | −1.502   | −1.8 × 10⁻¹⁵ |
+| 0                       | −0.06647 | −0.06647 | −8.3 × 10⁻¹⁷ |
+| 12                      | −0.2252  | −0.2252  | −2.0 × 10⁻¹⁵ |
+| 24                      | −1.502   | −1.502   | −3.1 × 10⁻¹⁵ |
 | 36                      | −2.679   | −2.679   | 1.7 × 10⁻¹⁴  |
-| 48                      | −3.618   | −3.618   | 1.4 × 10⁻¹⁴  |
+| 48                      | −3.618   | −3.618   | 1.3 × 10⁻¹⁴  |
 | upper significance band |          |          |              |
-| 0                       | 0.1895   | 0.1895   | −5.3 × 10⁻¹⁶ |
-| 12                      | 1.464    | 1.464    | −2.7 × 10⁻¹⁵ |
+| 0                       | 0.1895   | 0.1895   | −2.2 × 10⁻¹⁶ |
+| 12                      | 1.464    | 1.464    | −2.4 × 10⁻¹⁵ |
 | 24                      | 3.396    | 3.396    | −1.8 × 10⁻¹⁵ |
-| 36                      | 5.259    | 5.259    | −1.3 × 10⁻¹⁴ |
-| 48                      | 6.106    | 6.106    | 1.3 × 10⁻¹⁴  |
+| 36                      | 5.259    | 5.259    | −1.7 × 10⁻¹⁴ |
+| 48                      | 6.106    | 6.106    | 6.2 × 10⁻¹⁵  |
 
 The tests compare all horizons, also with the further controls of
 `Figure4.do` and with lags of the shock, and check the standard error
@@ -919,7 +919,7 @@ towards a polynomial in the horizon, with the amount of shrinkage chosen
 by cross-validation. `us_macro` holds the data of the authors’
 replication files (CC0): quarterly GDP growth, inflation and the federal
 funds rate, 1959:I to 2007:II. Their `demo.R` estimates the response of
-GDP growth to the federal funds rate, penalises deviations from a line
+GDP growth to the federal funds rate, penalizes deviations from a line
 and chooses among 13 values of the smoothing parameter by 5-fold
 cross-validation. Their values are converted to the unit-free `lambda`
 of
@@ -1036,7 +1036,7 @@ show_table(
 | 8 | −0.191905 | −0.191905 | 2.0 × 10⁻¹⁴ |
 | 12 | 0.487331 | 0.487331 | −4.1 × 10⁻¹⁴ |
 | 16 | 0.330002 | 0.330002 | −2.5 × 10⁻¹⁴ |
-| 20 | −0.114753 | −0.114753 | −1.2 × 10⁻¹⁵ |
+| 20 | −0.114753 | −0.114753 | −1.7 × 10⁻¹⁵ |
 | Largest absolute difference over all 21 horizons: 2.2e-13 |  |  |  |
 
 The tests also compare the cross-validation errors and the standard
@@ -1131,12 +1131,12 @@ show_table(
 | h | original | lpirfs | difference |
 |----|----|----|----|
 | 0 | 0.000000000000000252246 | 0 | −2.5 × 10⁻¹⁶ |
-| 4 | −0.441530 | −0.441530 | 3.9 × 10⁻¹⁶ |
-| 8 | −0.745733 | −0.745733 | 2.0 × 10⁻¹⁵ |
-| 12 | −0.511158 | −0.511158 | 7.8 × 10⁻¹⁶ |
-| 16 | −0.0761296 | −0.0761296 | 2.2 × 10⁻¹⁶ |
-| 20 | 0.191619 | 0.191619 | 1.4 × 10⁻¹⁵ |
-| Largest difference relative to the size of the response, over all 18 responses: 9.0e-15 |  |  |  |
+| 4 | −0.441530 | −0.441530 | 3.3 × 10⁻¹⁶ |
+| 8 | −0.745733 | −0.745733 | 1.6 × 10⁻¹⁵ |
+| 12 | −0.511158 | −0.511158 | 1.4 × 10⁻¹⁵ |
+| 16 | −0.0761296 | −0.0761296 | 2.1 × 10⁻¹⁶ |
+| 20 | 0.191619 | 0.191619 | 9.4 × 10⁻¹⁶ |
+| Largest difference relative to the size of the response, over all 18 responses: 9.6e-15 |  |  |  |
 
 ### The Monte Carlo of the paper
 
@@ -1477,15 +1477,15 @@ rbind(
 | 0 | −0.00000000000000123606 | 0 | 1.2 × 10⁻¹⁵ |
 | 3 | −0.576822 | −0.576822 | −5.8 × 10⁻¹⁴ |
 | 6 | −1.00149 | −1.00149 | 6.3 × 10⁻¹⁴ |
-| 9 | −1.24446 | −1.24446 | 9.5 × 10⁻¹⁵ |
+| 9 | −1.24446 | −1.24446 | 9.3 × 10⁻¹⁵ |
 | 12 | −0.890409 | −0.890409 | 4.0 × 10⁻¹⁴ |
 | upper |  |  |  |
 | 0 | 0.00000000000000183277 | 0 | −1.8 × 10⁻¹⁵ |
 | 3 | −0.0746085 | −0.0746085 | −1.3 × 10⁻¹³ |
-| 6 | −0.370736 | −0.370736 | −3.8 × 10⁻¹⁴ |
-| 9 | −0.510419 | −0.510419 | −2.7 × 10⁻¹⁴ |
-| 12 | −0.0906480 | −0.0906480 | 3.4 × 10⁻¹⁴ |
-| Largest difference relative to the width of the band, over all responses, both levels, with and without the correction: 6.2e-13 (recursive), 9.3e-14 (observed shock) |  |  |  |
+| 6 | −0.370736 | −0.370736 | −3.7 × 10⁻¹⁴ |
+| 9 | −0.510419 | −0.510419 | −2.8 × 10⁻¹⁴ |
+| 12 | −0.0906480 | −0.0906480 | 3.6 × 10⁻¹⁴ |
+| Largest difference relative to the width of the band, over all responses, both levels, with and without the correction: 6.2e-13 (recursive), 9.5e-14 (observed shock) |  |  |  |
 
 The tests also compare the response of the bootstrap VAR, the bootstrap
 samples and the estimates on the first samples.
@@ -1514,7 +1514,7 @@ mopm_largest <- c(
 their code gives the same bands for the responses of
 `interest_rules_var_data` to the federal funds rate and for an AR(1):
 the largest differences relative to the width of the band are 1.7^{-13}
-and 5.2^{-15}.
+and 6.7^{-15}.
 
 **Table I of the paper** (p. 1797) reports the coverage of 90% intervals
 in an AR(1) with T = 240. Its column LP-LA_b is the lag-augmented local
@@ -1869,9 +1869,9 @@ with_source(
 **Figure 4: democracy and growth.** The effect of democratization on log
 GDP per capita times 100, with the data of Acemoglu et al.
 ([2019](#ref-acemoglu2019)) and four lags of the outcome. Panel 1
-compares new democracies with countries that were autocracies in `t - 1`
-and `t`; panels 2 to 4 require 20 years without a change before `t`,
-panel 3 also clean controls up to t + h, and panel 4 weights all
+compares new democracies with countries that were autocracies in t - 1
+and t; panels 2 to 4 require 20 years without a change before t, panel 3
+also clean controls up to t + h, and panel 4 weights all
 democratizations equally:
 
 ``` r
@@ -2345,7 +2345,8 @@ over the periods with a shock of the same sign, the unconditional ones
 over all periods. The unconditional responses are consistent only for an
 i.i.d. shock and the right lag order;
 [`lp()`](https://adaemmerp.github.io/lpirfs/reference/lp.md) warns when
-the first-order autocorrelation of the shock lies outside `±2/√T`.
+the first-order autocorrelation of the shock lies outside \pm
+2/\sqrt{T}.
 
 ## References
 

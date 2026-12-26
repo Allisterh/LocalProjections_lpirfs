@@ -36,7 +36,7 @@ state(
     a recession dummy.
 
   - `"logistic"`: \\F_t = 1 / (1 + \exp(-\gamma x_t))\\, increasing in
-    `x`. `x` is not standardised; use `as.numeric(scale(...))` for that.
+    `x`. `x` is not standardized; use `as.numeric(scale(...))` for that.
 
 - gamma:
 
@@ -125,5 +125,6 @@ lp(
 #> Lags: 4 | Standard errors: Newey-West (bandwidth h) | Bands: 68%, 90%
 #> States: low / high; weight of high = 1 / (1 + exp(-3 x)), x = GDP_MA - 0.8, lagged 1 period
 #> Observations: 234 (h = 0) to 222 (h = 12)
+#> Equation: not shown, since the regime weights are not a column of the data (see model.frame())
 #> Use summary(), tidy() or autoplot() to inspect the results.
 ```

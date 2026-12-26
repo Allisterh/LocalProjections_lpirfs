@@ -19,10 +19,17 @@
 <li class="nav-item"><a class="nav-link" href="../reference/index.html">Reference</a></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/why-lpirfs-1-0.html">Why lpirfs 1.0?</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Learn</h6></li>
+    <li><a class="dropdown-item" href="../articles/design.html">Design</a></li>
+    <li><a class="dropdown-item" href="../articles/verify.html">Check the results</a></li>
     <li><a class="dropdown-item" href="../articles/migration.html">Migrating to lpirfs 1.0</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Methods and evidence</h6></li>
     <li><a class="dropdown-item" href="../articles/methods.html">Methods</a></li>
     <li><a class="dropdown-item" href="../articles/replications.html">Replications with lpirfs</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Speed and scale</h6></li>
     <li><a class="dropdown-item" href="../articles/performance.html">Performance</a></li>
     <li><a class="dropdown-item" href="../articles/parallel.html">Parallel computing</a></li>
   </ul></li>
@@ -69,6 +76,8 @@
 <li>
 <code><a href="../reference/lag_lengths.html">lag_lengths()</a></code> sets the number of lags per group of variables: outcome, shock, controls and contemporaneous controls. <code>lag_lengths(p, shock = 0)</code> leaves out the lags of an observed or instrumented shock, as is common with high-frequency shocks; the default standard errors are then Newey-West.</li>
 <li>
+<code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code> and <code><a href="https://rdrr.io/r/base/summary.html" class="external-link">summary()</a></code> show the equation of a response in the formula syntax of fixest, for example <code>f(GDP_gap, 0:8) ~ FF + l(GDP_gap, 1:4) + l(FF, 1:4)</code>. <code><a href="https://rdrr.io/r/stats/formula.html" class="external-link">formula()</a></code> returns the equation of any response, ready for <code><a href="https://lrberge.github.io/fixest/reference/feols.html" class="external-link">fixest::feols()</a></code>, and <code><a href="https://rdrr.io/r/stats/model.frame.html" class="external-link">model.frame()</a></code> the data of the regression at one horizon, for <code><a href="https://rdrr.io/r/stats/lm.html" class="external-link">lm()</a></code> and other functions.</li>
+<li>
 <code><a href="https://rdrr.io/r/stats/vcov.html" class="external-link">vcov()</a></code> returns the joint covariance of the responses across horizons, from the influence functions aligned by the date of the shock (Inoue, Jordà and Kuersteiner, 2026, Section 5.1). With <code>bands = "supt"</code>, <code><a href="../reference/lp.html">lp()</a></code> reports simultaneous bands that cover all horizons of a response together (Montiel Olea and Plagborg-Møller, 2019).</li>
 <li>
 <code>tidy(significance = TRUE)</code> and <code>autoplot(significance = TRUE)</code> add the significance bands of Inoue, Jordà and Kuersteiner (2026): bands around zero that test whether the shock has an effect at any horizon.</li>
@@ -86,7 +95,7 @@
 <li>
 <code><a href="../reference/asymmetry.html">asymmetry()</a></code> lets the response to an observed shock in a time series differ between positive and negative shocks. By default <code><a href="../reference/lp.html">lp()</a></code> reports the responses to shocks of +1 and -1, averaged over the distribution of an i.i.d. shock (Gonçalves, Herrera, Kilian and Pesavento, 2021), with standard errors that include the estimation of this average and, with <code>difference = TRUE</code>, their sum as a check of symmetry; <code>response = "conditional"</code> gives the coefficients of the positive and the negative part of the shock, as in Tenreyro and Thwaites (2016).</li>
 <li>The defaults stay <code>estimator = "ols"</code>, <code>bands = "pointwise"</code> and <code>inference = "analytic"</code>. <code><a href="../reference/lp.html">?lp</a></code> and the methods article describe the limits of each option and the recommendations of Montiel Olea, Plagborg-Møller, Qian and Wolf (2026).</li>
-<li>Panel models with fixed effects, partialled out with <code><a href="https://lrberge.github.io/fixest/reference/demean.html" class="external-link">fixest::demean()</a></code>, and clustered, two-way clustered and Driscoll-Kraay standard errors.</li>
+<li>Panel models with fixed effects, partialed out with <code><a href="https://lrberge.github.io/fixest/reference/demean.html" class="external-link">fixest::demean()</a></code>, and clustered, two-way clustered and Driscoll-Kraay standard errors.</li>
 <li>
 <code>transform = "long_diff"</code> estimates the long-difference local projection of Jordà and Taylor (2025), with lags of the first difference of the outcome; <code>transform = "cumulative"</code> estimates responses of cumulative sums.</li>
 <li>

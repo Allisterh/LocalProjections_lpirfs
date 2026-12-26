@@ -40,10 +40,17 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/why-lpirfs-1-0.html">Why lpirfs 1.0?</a></li>
+<li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Learn</h6></li>
+    <li><a class="dropdown-item" href="../articles/design.html">Design</a></li>
+    <li><a class="dropdown-item" href="../articles/verify.html">Check the results</a></li>
     <li><a class="dropdown-item" href="../articles/migration.html">Migrating to lpirfs 1.0</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Methods and evidence</h6></li>
     <li><a class="dropdown-item" href="../articles/methods.html">Methods</a></li>
     <li><a class="dropdown-item" href="../articles/replications.html">Replications with lpirfs</a></li>
+    <li><hr class="dropdown-divider"></li>
+    <li><h6 class="dropdown-header" data-toc-skip>Speed and scale</h6></li>
     <li><a class="dropdown-item" href="../articles/performance.html">Performance</a></li>
     <li><a class="dropdown-item" href="../articles/parallel.html">Parallel computing</a></li>
   </ul>
@@ -222,7 +229,7 @@ coefficients.</p>
 <ul>
 <li>
 <code>shock_type = 0</code> becomes <code>shock_size = "sd"</code>:
-one standard deviation of the orthogonalised innovation (the diagonal of
+one standard deviation of the orthogonalized innovation (the diagonal of
 the Cholesky factor). <code><a href="../reference/lpirfs-defunct.html">lp_lin()</a></code> used the standard deviation
 of the reduced-form residual, so the responses to all but the first
 variable differ by a constant factor.</li>
@@ -603,6 +610,7 @@ per unit.</p>
 <span><span class="co">#&gt; Identification: recursive (Jorda 2005), GDP_gap -&gt; Infl -&gt; FF</span></span>
 <span><span class="co">#&gt; Lags: 4 | Standard errors: Newey-West (bandwidth h) | Bands: 68%, 90%</span></span>
 <span><span class="co">#&gt; Observations: 189 (h = 0) to 178 (h = 12)</span></span>
+<span><span class="co">#&gt; Equation: not shown, since the responses combine coefficients with the shock matrix</span></span>
 <span><span class="co">#&gt; </span></span>
 <span><span class="co">#&gt; Responses to a shock in GDP_gap (standard errors):</span></span>
 <span><span class="co">#&gt;              GDP_gap           Infl            FF</span></span>
@@ -711,10 +719,17 @@ or <code>confint(fit)</code>
 <td><code>diagnostic_list</code></td>
 <td><code>glance(fit)</code></td>
 </tr>
+<tr class="odd">
+<td>no counterpart</td>
+<td>
+<code>formula(fit)</code> and
+<code>model.frame(fit, h = ...)</code>, the regression behind a
+response</td>
+</tr>
 </tbody>
 </table>
 <p>Results saved with 0.2.6 are lists and can still be read; to plot or
-summarise them, use lpirfs 0.2.6.</p>
+summarize them, use lpirfs 0.2.6.</p>
 </div>
 </div>
 <div class="section level2">
